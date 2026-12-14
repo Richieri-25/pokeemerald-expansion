@@ -45,6 +45,10 @@ jobs:
             tools/wav2agb/wav2agb
           key: tools-${{ runner.os }}-${{ hashFiles('tools/*/Makefile', 'tools/**/*.c', 'tools/**/*.cpp', 'tools/**/*.h') }}
 
+      - name: Aplicar modificacoes (Cidade Arceus)
+        run: |
+          if [ -f aplicar_jogo.py ]; then python3 aplicar_jogo.py; fi
+
       - name: Compilar ROM (Emerald)
         env:
           GAME_VERSION: EMERALD
